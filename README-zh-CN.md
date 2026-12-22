@@ -2,6 +2,8 @@
 
 [English](./README.md) | 简体中文
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allrates-today-central-bank-mcp-2d0da9e5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allrates-today-central-bank-mcp-2d0da9e5)
+
 让 AI 助手直接查询**官方汇率**的 Model Context Protocol（MCP）服务器。Claude Code、Cursor、Claude Desktop、Windsurf 等 MCP 客户端可通过它获取 [140 多家央行和 60 多家税务及海关机关](https://allratestoday.com/zh/central-bank-rates-api/)的官方汇率，包括中国人民银行、中国海关总署、欧洲央行、美联储和日本银行。
 
 安装后，您可以直接提问：
