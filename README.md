@@ -11,6 +11,8 @@ Website: https://allratestoday.com/central-bank-rates-api/ · Hosted endpoint (n
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg)](https://www.typescriptlang.org/)
 [![Central Bank Mcp on AI Agents Listing](https://aiagentslisting.com/central-bank-mcp/badge.svg?claim=837813c0572a45328913a7361270b559)](https://aiagentslisting.com/mcp/central-bank-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allrates-today-central-bank-mcp-2d0da9e5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allrates-today-central-bank-mcp-2d0da9e5)
+
 **Give your AI assistant the official exchange rates that compliance, tax, and accounting actually require. A Model Context Protocol server that lets Claude Code, Cursor, Claude Desktop, Windsurf, and any MCP-compatible client fetch published central-bank and tax-authority rates from [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) — ECB, Fed, Bank of Japan, HMRC, US Treasury, and more — via the [AllRatesToday API](https://allratestoday.com/central-bank-rates-api/).**
 
 After installation, your assistant can answer questions like:
