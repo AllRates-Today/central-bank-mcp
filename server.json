@@ -8,19 +8,19 @@
     "source": "github"
   },
   "websiteUrl": "https://allratestoday.com/central-bank-rates-api/",
-  "version": "0.3.19",
+  "version": "0.3.20",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@allratestoday/central-bank-mcp",
-      "version": "0.3.19",
+      "version": "0.3.20",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "ALLRATES_API_KEY",
-          "description": "Optional. Without it the server runs keyless: the latest published table of any source plus the source catalogue. A free key (https://allratestoday.com/register, free) unlocks cross-bank comparison and publication calendars; dated tables and time series need a paid plan.",
+          "description": "Optional. Without it the server runs keyless: the latest published table of any source plus the source catalogue. A free key (https://allratestoday.com/register, free) unlocks cross-bank comparison and publication calendars; dated tables and time series need the Medium plan or higher.",
           "isRequired": false,
           "isSecret": true
         },

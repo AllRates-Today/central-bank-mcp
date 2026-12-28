@@ -38,7 +38,7 @@ Everything this server returns is an **official published rate**: fixed once the
 
 A free key adds cross-bank comparison, cross-computed pairs and publication
 calendars — free, **no credit card required**. Dated (historical)
-tables and time series need a paid plan: free and trial keys get a 403 for them.
+tables and time series need the Medium plan or higher: free and trial keys get a 403 for them.
 
 1. Register at [allratestoday.com/register](https://allratestoday.com/register) — 30 seconds
 2. Verify your email
@@ -57,8 +57,8 @@ Install it with no configuration at all and it starts, connects, and answers:
 |---|---|---|
 | `list_central_banks` | ✅ | Every covered institution ([141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) and the composite), from a catalogue bundled with the package (no coverage dates). |
 | `get_official_rates` | ✅ | The **latest published table** of any source, or one published pair (or its inverse) from it, with the publisher's own `rate_date`. Cross pairs need a key. |
-| `get_official_rates` with a `date` | 🔑 | One sentence explaining that dated tables need a paid plan. |
-| `get_official_rate_history` | 🔑 | Same (paid plan). |
+| `get_official_rates` with a `date` | 🔑 | One sentence explaining that dated tables need the Medium plan or higher. |
+| `get_official_rate_history` | 🔑 | Same (Medium plan and up). |
 | `compare_official_rates` | 🔑 | One sentence explaining how to get a free key. |
 | `get_publication_calendar` | 🔑 | Same. |
 | `request_trial_key` | ✅ | Self-issues a 100-call, 7-day key with no account and adopts it for the session. |
@@ -154,8 +154,8 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config) and a
 | Tool | What it does | Plan |
 |---|---|---|
 | `list_central_banks` | All covered institutions with codes, metadata, latest date | Free (keyless: bundled catalogue) |
-| `get_official_rates` | A bank's published table (or one pair), latest or for a given date | Keyless (latest) / Paid (dated) |
-| `get_official_rate_history` | Date-by-date official series for one pair | Paid, billed ~1 call per month covered |
+| `get_official_rates` | A bank's published table (or one pair), latest or for a given date | Keyless (latest) / Medium plan and up (dated) |
+| `get_official_rate_history` | Date-by-date official series for one pair | Medium plan and up, billed ~1 call per month covered |
 | `compare_official_rates` | One pair across every bank, with spread stats | Free (key required) |
 | `get_publication_calendar` | Dates a bank actually published (no values) | Free (key required) |
 | `request_trial_key` | Self-issue a 100-call, 7-day trial key (no account) and use it for the rest of the session | Keyless, 3 per IP per day |

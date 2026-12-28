@@ -17,7 +17,7 @@
 
 ## 获取 API 密钥
 
-在 [allratestoday.com/zh/register/](https://allratestoday.com/zh/register/) 注册即可获取免费 API 密钥，无需信用卡。按日期查询和时间序列需要付费套餐。
+在 [allratestoday.com/zh/register/](https://allratestoday.com/zh/register/) 注册即可获取免费 API 密钥，无需信用卡。按日期查询和时间序列需要 Medium 及以上套餐。
 
 ## 安装
 
@@ -54,8 +54,8 @@ https://allratestoday.com/api/mcp
 | 工具 | 用途 |
 |---|---|
 | `list_central_banks` | 列出所有覆盖的机构及代码 |
-| `get_official_rates` | 某机构的最新官方汇率表或单一货币对；指定 `date` 需要付费套餐 |
-| `get_official_rate_history` | 官方汇率时间序列（付费套餐） |
+| `get_official_rates` | 某机构的最新官方汇率表或单一货币对；指定 `date` 需要 Medium 及以上套餐 |
+| `get_official_rate_history` | 官方汇率时间序列（Medium 及以上套餐） |
 | `compare_official_rates` | 比较各机构对同一货币对的官方汇率 |
 | `get_publication_calendar` | 某机构的汇率发布日期 |
 | `request_trial_key` | 获取临时试用密钥 |

@@ -30,7 +30,7 @@ export class NeedsKeyError extends CentralBankApiError {
     super(
       `This lookup (${what}) needs an AllRatesToday API key. ` +
         (paid
-          ? 'Dated tables and history series need a PAID plan (free and trial keys get a 403) — ' +
+          ? 'Dated tables and history series need the MEDIUM plan or higher (free and trial keys get a 403) — ' +
             'see https://allratestoday.com/pricing, then set '
           : 'The free tier covers it — sign up at ' +
             'https://allratestoday.com/register (no card, under a minute), then set ') +
@@ -230,7 +230,7 @@ export class CentralBankClient {
     }>('/v1/central-banks');
   }
 
-  // date undefined -> /latest; date given -> /{YYYY-MM-DD} (paid plans).
+  // date undefined -> /latest; date given -> /{YYYY-MM-DD} (Medium plan and up).
   getRates(bank: string, opts: { date?: string; source?: string; target?: string } = {}) {
     // Keyless: the latest published table is open (edge-cached, no upstream
     // cost). A past date is not — that is the metered part.

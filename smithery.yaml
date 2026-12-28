@@ -6,7 +6,7 @@ startCommand:
       allratesApiKey:
         type: string
         title: AllRatesToday API key
-        description: Optional. Without it the server runs keyless (latest published tables). A free key (format art_live_xxxxx) from https://allratestoday.com/register adds crosses, compare and calendars; dated tables need a paid plan.
+        description: Optional. Without it the server runs keyless (latest published tables). A free key (format art_live_xxxxx) from https://allratestoday.com/register adds crosses, compare and calendars; dated tables need the Medium plan or higher.
   commandFunction: |-
     (config) => ({
       command: 'npx',

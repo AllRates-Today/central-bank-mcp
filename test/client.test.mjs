@@ -128,12 +128,12 @@ test('keyless metered lookups explain which key or plan they need', async () => 
     (err) =>
       err instanceof CentralBankApiError &&
       /needs an AllRatesToday API key/.test(err.message) &&
-      /PAID plan/.test(err.message) &&
+      /MEDIUM plan/.test(err.message) &&
       !/free tier covers/.test(err.message),
   );
   await assert.rejects(
     () => client.getHistory('ecb', { symbol: 'USD' }),
-    (err) => err instanceof CentralBankApiError && /PAID plan/.test(err.message) && /pricing/.test(err.message),
+    (err) => err instanceof CentralBankApiError && /MEDIUM plan/.test(err.message) && /pricing/.test(err.message),
   );
   await assert.rejects(
     () => client.compareBanks('USD', 'EUR'),

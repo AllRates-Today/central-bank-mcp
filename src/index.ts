@@ -65,7 +65,7 @@ async function main() {
         '    1. https://allratestoday.com/register — free tier, no card',
         '    2. Add to this server\'s MCP config:  "env": { "ALLRATES_API_KEY": "art_live_..." }',
         '',
-        '  Needs a paid plan (dated tables, history series): https://allratestoday.com/pricing',
+        '  Needs the Medium plan or higher (dated tables, history series): https://allratestoday.com/pricing',
         '',
       ].join('\n'),
     );
@@ -101,13 +101,13 @@ async function main() {
     {
       title: "Get a bank's official published rates",
       description:
-        "Use this for OFFICIAL rates a specific institution published — 'what is the ECB rate for USD?', 'Bank of Japan official rate on 2026-03-14', 'HMRC rate for invoicing'. These are the fixed rates in force for compliance, tax, customs, and accounting — NOT live market rates. Omit `date` for the newest published table; give `date` (paid plans) for the table in force on that day (weekends/holidays roll back to the last published date — the response's rate_date says which). Omit source/target for the bank's full table { rates: [{ base, quote, type, value }] }; give both for one pair — with an API key, pairs not directly published are cross-computed via the bank's own home currency and flagged `derived`; keyless serves only published pairs and their inverses. For live mid-market rates use the @allratestoday/mcp-server package instead.",
+        "Use this for OFFICIAL rates a specific institution published — 'what is the ECB rate for USD?', 'Bank of Japan official rate on 2026-03-14', 'HMRC rate for invoicing'. These are the fixed rates in force for compliance, tax, customs, and accounting — NOT live market rates. Omit `date` for the newest published table; give `date` (Medium plan and up) for the table in force on that day (weekends/holidays roll back to the last published date — the response's rate_date says which). Omit source/target for the bank's full table { rates: [{ base, quote, type, value }] }; give both for one pair — with an API key, pairs not directly published are cross-computed via the bank's own home currency and flagged `derived`; keyless serves only published pairs and their inverses. For live mid-market rates use the @allratestoday/mcp-server package instead.",
       inputSchema: {
         bank,
         date: isoDate
           .optional()
           .describe(
-            'Optional YYYY-MM-DD. Omit for the latest published table (all plans). A specific date requires a paid plan.',
+            'Optional YYYY-MM-DD. Omit for the latest published table (all plans). A specific date requires the Medium plan or higher.',
           ),
         source: ccy.optional().describe('Optional. With target, narrows to one pair.'),
         target: ccy.optional().describe('Optional. With source, narrows to one pair.'),
@@ -137,7 +137,7 @@ async function main() {
     {
       title: "Get a bank's official rate history",
       description:
-        "Use this for a date-by-date series of one bank's OFFICIAL rates — 'ECB USD rate for every day of 2025', 'how did the CBSL official rate move last quarter'. Returns one row per published date: { series: [{ date, rate, rate_type, derived, method }] }. Give either `symbol` (matches either side of the pair vs the bank's home currency) or a source+target pair. Defaults to the last year when from/to omitted. Paid plans only, and BILLED BY VOLUME: one API call per month of history covered (a year-long series costs ~12 calls) — keep ranges as narrow as the question needs. For publication dates without values (free) use get_publication_calendar.",
+        "Use this for a date-by-date series of one bank's OFFICIAL rates — 'ECB USD rate for every day of 2025', 'how did the CBSL official rate move last quarter'. Returns one row per published date: { series: [{ date, rate, rate_type, derived, method }] }. Give either `symbol` (matches either side of the pair vs the bank's home currency) or a source+target pair. Defaults to the last year when from/to omitted. Medium plan and up only, and BILLED BY VOLUME: one API call per month of history covered (a year-long series costs ~12 calls) — keep ranges as narrow as the question needs. For publication dates without values (free) use get_publication_calendar.",
       inputSchema: {
         bank,
         symbol: ccy
