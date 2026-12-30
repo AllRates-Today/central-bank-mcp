@@ -30,7 +30,7 @@ Everything this server returns is an **official published rate**: fixed once the
 - 📅 **Point-in-time correctness** — ask for any date; weekends and holidays roll back to the rate legally in force, and the response tells you which publication date applied
 - 📊 **Cross-bank comparison** — one call returns every institution's rate for a pair, with min/max/median and spread stats
 - 🧮 **Honest derivations** — with an API key, pairs a bank doesn't publish directly are cross-computed only within that bank's own table and flagged `derived`; banks are never mixed. Keyless serves only published pairs and their inverses
-- 🔓 **Works with no API key** — installs and answers out of the box; the latest published table of every source is open
+- 🔓 **Works with no API key** — installs and answers out of the box for central banks such as the ECB; a free key covers every source
 - 🧰 **Six focused tools** — small surface, easy for the model to use correctly
 - 🔌 **Works everywhere MCP does** — stdio transport, MCP 1.x; Claude Code, Cursor, Claude Desktop, Windsurf, or any generic host
 
@@ -56,7 +56,7 @@ Install it with no configuration at all and it starts, connects, and answers:
 | Tool | Keyless | What you get |
 |---|---|---|
 | `list_central_banks` | ✅ | Every covered institution ([141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) and the composite), from a catalogue bundled with the package (no coverage dates). |
-| `get_official_rates` | ✅ | The **latest published table** of any source, or one published pair (or its inverse) from it, with the publisher's own `rate_date`. Cross pairs need a key. |
+| `get_official_rates` | some sources | Tax and customs sources and some central banks (such as the RBI) need a free key. The **latest published table** of any source, or one published pair (or its inverse) from it, with the publisher's own `rate_date`. Cross pairs need a key. |
 | `get_official_rates` with a `date` | 🔑 | One sentence explaining that dated tables need the Medium plan or higher. |
 | `get_official_rate_history` | 🔑 | Same (Medium plan and up). |
 | `compare_official_rates` | 🔑 | One sentence explaining how to get a free key. |
@@ -154,7 +154,7 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config) and a
 | Tool | What it does | Plan |
 |---|---|---|
 | `list_central_banks` | All covered institutions with codes, metadata, latest date | Free (keyless: bundled catalogue) |
-| `get_official_rates` | A bank's published table (or one pair), latest or for a given date | Keyless (latest) / Medium plan and up (dated) |
+| `get_official_rates` | A bank's published table (or one pair), latest or for a given date | Free (latest; key required for tax, customs and some central banks) / Medium plan and up (dated) |
 | `get_official_rate_history` | Date-by-date official series for one pair | Medium plan and up, billed ~1 call per month covered |
 | `compare_official_rates` | One pair across every bank, with spread stats | Free (key required) |
 | `get_publication_calendar` | Dates a bank actually published (no values) | Free (key required) |

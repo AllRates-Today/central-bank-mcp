@@ -45,7 +45,7 @@ function fail(err: unknown) {
 async function main() {
   const apiKey = process.env.ALLRATES_API_KEY;
 
-  // No key is NOT a fatal error. The latest published table of every source is
+  // No key is NOT a fatal error. The latest published table of many sources is
   // served by the open, edge-cached /api/open/central-bank/* endpoints, so the
   // server starts and answers the most common question out of the box; tools
   // that need the metered endpoints say so, with the sign-up link, when called.
@@ -58,10 +58,10 @@ async function main() {
         '',
         '  Available now, no key needed:',
         '    • list_central_banks       — every covered source',
-        '    • get_official_rates       — the latest published table (any source)',
+        '    • get_official_rates       — the latest published table (many central banks; tax and customs sources need a key)',
         '    • request_trial_key        — self-issue a 100-call, 7-day key without an account',
         '',
-        '  Needs a free API key (cross-bank compare, publication calendars):',
+        '  Needs a free API key (every other source, cross-bank compare, publication calendars):',
         '    1. https://allratestoday.com/register — free tier, no card',
         '    2. Add to this server\'s MCP config:  "env": { "ALLRATES_API_KEY": "art_live_..." }',
         '',
