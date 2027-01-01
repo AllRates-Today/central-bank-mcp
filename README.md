@@ -187,3 +187,5 @@ Only the request parameters and your API key ever reach allratestoday.com — ne
 ## License
 
 MIT © AllRatesToday
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
